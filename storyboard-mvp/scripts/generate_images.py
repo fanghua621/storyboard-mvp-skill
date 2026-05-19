@@ -100,7 +100,10 @@ def upload_image(api_key: str, eps: dict, path: Path) -> str:
     data = resp.json()
     if data.get("code") != 0:
         raise RuntimeError(f"Upload failed {path}: {data.get('message')}")
-    return data["data"]["download_url"]
+    download_url = (data.get("data") or {}).get("download_url")
+    if not download_url:
+        raise RuntimeError(f"Upload response missing download_url for {path}: {data}")
+    return download_url
 
 
 def submit(api_key: str, endpoint: str, payload: dict) -> str:
@@ -185,7 +188,7 @@ def main() -> None:
         done += 1
         print(f"  downloaded: {dest}")
 
-    print(f"done: {done} new frame(s); frames dir: {manifest_dir / 'frames'}")
+    print(f"done: {done} new frame(s); output under: {manifest_dir}")
 
 
 if __name__ == "__main__":

@@ -17,7 +17,8 @@ def test_parse_env_missing_file_returns_empty(tmp_path):
     assert gi.parse_env(tmp_path / "nope.env") == {}
 
 
-def test_api_base_default_when_unset():
+def test_api_base_default_when_unset(monkeypatch):
+    monkeypatch.delenv("RUNNINGHUB_API_BASE", raising=False)
     assert gi.api_base({}) == gi.API_BASE_DEFAULT
 
 
