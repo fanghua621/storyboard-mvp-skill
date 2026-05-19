@@ -1,0 +1,11 @@
+# Secrets — never commit real API keys
+.env
+key.env
+
+# Skill runtime output (generated in user workspaces)
+storyboard-mvp-output/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
