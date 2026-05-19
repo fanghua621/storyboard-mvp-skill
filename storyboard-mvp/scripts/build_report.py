@@ -17,6 +17,7 @@ from PIL import Image
 
 MAX_WIDTH = 820
 WEBP_QUALITY = 78
+WEBP_METHOD = 6  # libwebp encode effort 0-6; 6 = slowest, best compression
 
 LABELS = {
     "zh": {
@@ -53,7 +54,7 @@ def image_data_uri(path: Path, max_width: int = MAX_WIDTH) -> str:
         ratio = max_width / img.width
         img = img.resize((max_width, round(img.height * ratio)), Image.Resampling.LANCZOS)
     buffer = BytesIO()
-    img.save(buffer, "WEBP", quality=WEBP_QUALITY, method=6)
+    img.save(buffer, "WEBP", quality=WEBP_QUALITY, method=WEBP_METHOD)
     return "data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
 
 

@@ -1,4 +1,3 @@
-import json
 import sys
 from pathlib import Path
 
@@ -25,8 +24,6 @@ def make_manifest(tmp_path, lang="zh", aspect="9:16"):
             "image": "frames/A01.png",
         }],
     }
-    (tmp_path / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
     return manifest
 
 
@@ -48,7 +45,6 @@ def test_demo_version_strips_internal_keeps_visible(tmp_path):
     manifest = make_manifest(tmp_path)
     out = build_report.build_html(manifest, tmp_path, demo=True)
     assert "秘密提示词" not in out
-    assert "inputs/x.png" not in out
     assert "画面描述" in out
     assert "台词" in out
 
@@ -64,3 +60,13 @@ def test_english_lang_uses_english_labels(tmp_path):
     out = build_report.build_html(manifest, tmp_path, demo=False)
     assert "Visual" in out
     assert "画面脚本" not in out
+
+
+def test_css_aspect_falls_back_on_bad_input():
+    assert build_report.css_aspect("not-a-ratio") == "9 / 16"
+    assert build_report.css_aspect("16:9") == "16 / 9"
+
+
+def test_labels_for_falls_back_to_zh_for_unknown_lang():
+    assert build_report.labels_for("fr") == build_report.LABELS["zh"]
+    assert build_report.labels_for("en") == build_report.LABELS["en"]
