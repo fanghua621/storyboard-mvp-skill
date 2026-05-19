@@ -46,7 +46,7 @@ curl --location --request POST 'https://www.runninghub.cn/openapi/v2/rhart-image
   "errorCode": "",
   "errorMessage": "",
   "results": null,
-  "clientId": "f828b9af25161bc066ef152db7b29ccc",
+  "clientId": "example-client-id-0000000000000000",
   "promptTips": "{\"result\": true, \"error\": null, \"outputs_to_execute\": [\"4\"], \"node_errors\": {}}"
 }
 ```

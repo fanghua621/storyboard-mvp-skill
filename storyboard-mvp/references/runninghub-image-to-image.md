@@ -23,7 +23,7 @@ curl --location --request POST 'https://www.runninghub.cn/openapi/v2/rhart-image
 --data-raw '{
   "prompt": "将这个客厅彻底改造为"植物园温室"风格。把原有的沙发替换成复古的绿色天鹅绒材质，墙面变成做旧的红砖墙。整个房间内挂满茂盛的热带藤蔓植物，阳光透过巨大的玻璃穹顶洒在地毯上。保持房间原本的物理空间大小、门窗位置以及家具的摆放结构完全不变。",
   "imageUrls": [
-    "https://www.runninghub.cn/view?filename=997c6ffe8002d06e35508ee7b63a726c0e048054bab574b53f4a87772511c976.png&type=input&subfolder=&Rh-Comfy-Auth=eyJ1c2VySWQiOiIzZjY1MTNlNWEwNjY1N2I4OGYyNjU5NTEzYmU3ZDM0YyIsInNpZ25FeHBpcmUiOjE3Nzc0NjU0NDEwODQsInRzIjoxNzc2ODYwNjQxMDg0LCJzaWduIjoiY2ZlMjE2YjQ3Yzg0NTQyZjhiNGFlZDkwYTZkNjQzYzYifQ==&Rh-Identify=3f6513e5a06657b88f2659513be7d34c&rand=0.43292369306679945"
+    "https://www.runninghub.cn/view?filename=your-reference-image.png"
   ],
   "aspectRatio": "16:9",
   "resolution": "2k",
@@ -50,7 +50,7 @@ curl --location --request POST 'https://www.runninghub.cn/openapi/v2/rhart-image
   "errorCode": "",
   "errorMessage": "",
   "results": null,
-  "clientId": "f828b9af25161bc066ef152db7b29ccc",
+  "clientId": "example-client-id-0000000000000000",
   "promptTips": "{\"result\": true, \"error\": null, \"outputs_to_execute\": [\"4\"], \"node_errors\": {}}"
 }
 ```
